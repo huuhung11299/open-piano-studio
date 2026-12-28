@@ -65,10 +65,10 @@ const CSS = `.kp{position:relative;outline:0;user-select:none;-webkit-user-selec
  * Gắn đàn vào một thẻ HTML.
  * global: true thì nghe phím trên cả trang; mặc định chỉ khi đàn đang được chọn, để không cướp phím của trang.
  */
-export function createPiano(el, { global = false, sound = synth(), key = 0, minor = false, onNote, onShift } = {}) {
+export function createPiano(el, { global = false, sound = synth(), key = 0, minor = false, label: name = 'Piano', onNote, onShift } = {}) {
   const doc = el.ownerDocument, win = doc.defaultView, target = global ? win : el;
   if (!doc.getElementById('kp-css')) { const s = doc.createElement('style'); s.id = 'kp-css'; s.textContent = CSS; doc.head.append(s); }
-  el.classList.add('kp'); if (!el.hasAttribute('tabindex')) el.tabIndex = 0; el.setAttribute('role', 'group'); if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', 'Đàn piano');
+  el.classList.add('kp'); if (!el.hasAttribute('tabindex')) el.tabIndex = 0; el.setAttribute('role', 'group'); if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', name);
   let shift = 0, level = 3, pedal = false, L = null;
   const held = new Map(), count = new Map(), ringing = new Set(), timers = new Set(); // phím đang giữ → các nốt nó mở
   const reach = (p, s = shift) => inRange(p) && p >= BASE + s && p <= TOP + s;
@@ -135,7 +135,7 @@ export function createPiano(el, { global = false, sound = synth(), key = 0, mino
   /** steps: [60, [60, 64], { notes: [60], auto: [{ midi: 48, after: 0, dur: 1 }] }]. Máy đứng chờ tới khi bấm đủ nốt của bước. */
   const lesson = (steps, { bpm = 90, onStep, onWrong, onDone } = {}) => {
     const S = steps.map(s => typeof s === 'number' ? { notes: [s] } : Array.isArray(s) ? { notes: s } : s).filter(s => s.notes.some(inRange));
-    if (!S.length) throw new Error('Bài tập không có nốt nào'); stopLesson(); L = { steps: S, bpm, onStep, onWrong, onDone, i: 0, wrong: 0, need: new Set(), got: new Set() }; enter();
+    if (!S.length) throw new Error('The lesson has no playable notes'); stopLesson(); L = { steps: S, bpm, onStep, onWrong, onDone, i: 0, wrong: 0, need: new Set(), got: new Set() }; enter();
   };
 
   // ---- phím và chuột

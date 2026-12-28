@@ -13,6 +13,7 @@
 - Tập chờ đúng nốt bằng [keyboard-piano](https://github.com/huuhung11299/keyboard-piano).
 - Chia bài theo lớp, mỗi lớp một link riêng, đổi link bất cứ lúc nào.
 - Tên trang, logo, màu của giáo viên. Nhiều giáo viên dùng chung một máy chủ, không thấy bài của nhau.
+- Giao diện tiếng Việt và tiếng Anh, giáo viên chọn tiếng cho học viên, ai cũng tự đổi được.
 - Không theo dõi học viên, chỉ đếm số lượt mở bài.
 
 ## Cài đặt
@@ -20,6 +21,7 @@
 Cần Python 3.12 trở lên.
 
 ```bash
+export LOPDAN_LANG=vi
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m lopdan giao-vien co-an "Lớp piano cô An"   # in ra mật khẩu
@@ -33,6 +35,7 @@ Khi đưa lên mạng, đặt sau một proxy có HTTPS (Caddy, nginx, Cloudflar
 | Biến | Việc |
 |---|---|
 | `LOPDAN_DATA` | Thư mục dữ liệu, mặc định `./data`. Sao lưu thư mục này là đủ |
+| `LOPDAN_LANG` | Ngôn ngữ mặc định, `vi` hoặc `en` (bỏ trống là `en`) |
 | `LOPDAN_HTTPS=1` | Cookie đăng nhập chỉ đi qua HTTPS |
 | `LOPDAN_PROXY=1` | Tin địa chỉ khách do proxy gửi. Chỉ bật khi thật sự có proxy phía trước |
 

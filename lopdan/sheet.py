@@ -9,14 +9,14 @@ W, MAX_PAGES = 1800, 40
 
 def convert(pdf, out):
     os.makedirs(out, exist_ok=True); doc = pymupdf.open(pdf, filetype='pdf')
-    if doc.needs_pass: raise SystemExit('PDF có mật khẩu, hãy bỏ mật khẩu rồi tải lại.')
-    if not 0 < len(doc) <= MAX_PAGES: raise SystemExit(f'PDF phải có từ 1 đến {MAX_PAGES} trang.')
+    if doc.needs_pass: raise SystemExit('E_PASSWORD')
+    if not 0 < len(doc) <= MAX_PAGES: raise SystemExit('E_PAGES')
     try: sc = reader.read(pdf)
     except Exception as e: print('reader', repr(e), file=sys.stderr); sc = dict(measures=[], notes=[], order=[], bpm=None, quality=0)
     pages = []
     for i, p in enumerate(doc):
         c, ms = p.rect, [m for m in sc['measures'] if m['page'] == i]; z = W / c.width
-        if c.height * z > W * 4: raise SystemExit('Trang PDF có khổ bất thường.')
+        if c.height * z > W * 4: raise SystemExit('E_SIZE')
         px = p.get_pixmap(matrix=pymupdf.Matrix(z, z), colorspace=pymupdf.csGRAY, alpha=False); im = Image.frombytes('L', (px.width, px.height), px.samples)
         box = im.point(lambda v: 255 if v < 200 else 0).getbbox(); k = 14 * z  # cắt lề trắng, chừa đủ chỗ quanh khuông
         if box: im = im.crop((max(0, int(box[0] - k)), max(0, int(box[1] - k)), min(im.width, int(box[2] + k)), min(im.height, int(box[3] + k)))); x, y = max(0, int(box[0] - k)) / z, max(0, int(box[1] - k)) / z

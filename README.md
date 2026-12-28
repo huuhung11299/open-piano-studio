@@ -15,7 +15,7 @@
 - Your own site name, logo and colour. Several teachers can share one server without seeing each other's songs.
 - No student tracking, only a count of how often songs are opened.
 
-The interface is in Vietnamese for now.
+The interface is in English and Vietnamese. Each teacher picks what students see, and anyone can switch.
 
 ## Install
 
@@ -24,17 +24,18 @@ Requires Python 3.12+.
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m lopdan giao-vien anna "Anna's Piano Class"   # creates a teacher, prints the password
-.venv/bin/python -m lopdan chay --port 8080                       # starts the server
+.venv/bin/python -m lopdan teacher anna "Anna's Piano Class"   # creates a teacher, prints the password
+.venv/bin/python -m lopdan run --port 8080                    # starts the server
 ```
 
-Open http://127.0.0.1:8080. Run `giao-vien` again with the same username to reset the password.
+Open http://127.0.0.1:8080. Run `teacher` again with the same username to reset the password.
 
 To put it online, run it behind an HTTPS proxy (Caddy, nginx, Cloudflare Tunnel) and set:
 
 | Variable | Purpose |
 |---|---|
 | `LOPDAN_DATA` | Data folder, `./data` by default. Backing up this folder is enough |
+| `LOPDAN_LANG` | Default language, `en` or `vi` (`en` if unset) |
 | `LOPDAN_HTTPS=1` | Send the login cookie over HTTPS only |
 | `LOPDAN_PROXY=1` | Trust the client address sent by the proxy. Only enable it when there really is one |
 
