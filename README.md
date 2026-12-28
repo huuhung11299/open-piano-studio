@@ -1,52 +1,56 @@
 # Open Piano Studio (Lớp Đàn)
 
-**Trang dạy piano của riêng giáo viên.** Tải sheet PDF bạn tự soạn lên, gửi học viên một link. Học viên nghe, tập chậm, lặp đoạn khó và tập bằng bàn phím máy tính, không cần tài khoản.
+**English** · [Tiếng Việt](README.vi.md)
 
-![Trang bài học](docs/demo.png)
+**A piano teacher's own lesson site.** Upload the sheet music you wrote as a PDF and send students one link. They can listen, slow it down, loop the hard parts and practise on a computer keyboard, with no account.
 
-## Có gì
+![A lesson page](docs/demo.png)
 
-- Đọc nốt từ PDF xuất từ MuseScore, con trỏ chạy theo nhạc ngay trên sheet.
-- Chỉnh tốc độ 30–130%, nghe riêng từng tay, lặp lại đoạn đã chọn.
-- Tập chờ đúng nốt bằng [keyboard-piano](https://github.com/huuhung11299/keyboard-piano).
-- Chia bài theo lớp, mỗi lớp một link riêng, đổi link bất cứ lúc nào.
-- Tên trang, logo, màu của giáo viên. Nhiều giáo viên dùng chung một máy chủ, không thấy bài của nhau.
-- Không theo dõi học viên, chỉ đếm số lượt mở bài.
+## Features
 
-## Cài đặt
+- Reads notes from PDFs exported by MuseScore, with a cursor that follows the music on the page.
+- Speed from 30 to 130%, each hand on its own, looping over chosen measures.
+- Wait-for-the-right-note practice with [keyboard-piano](https://github.com/huuhung11299/keyboard-piano).
+- Songs grouped by class. Each class has a private link you can replace at any time.
+- Your own site name, logo and colour. Several teachers can share one server without seeing each other's songs.
+- No student tracking, only a count of how often songs are opened.
 
-Cần Python 3.12 trở lên.
+The interface is in Vietnamese for now.
+
+## Install
+
+Requires Python 3.12+.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m lopdan giao-vien co-an "Lớp piano cô An"   # in ra mật khẩu
-.venv/bin/python -m lopdan chay --port 8080
+.venv/bin/python -m lopdan giao-vien anna "Anna's Piano Class"   # creates a teacher, prints the password
+.venv/bin/python -m lopdan chay --port 8080                       # starts the server
 ```
 
-Mở http://127.0.0.1:8080. Chạy lại lệnh `giao-vien` với cùng tên đăng nhập để đặt mật khẩu mới.
+Open http://127.0.0.1:8080. Run `giao-vien` again with the same username to reset the password.
 
-Khi đưa lên mạng, đặt sau một proxy có HTTPS (Caddy, nginx, Cloudflare Tunnel) và thêm biến môi trường:
+To put it online, run it behind an HTTPS proxy (Caddy, nginx, Cloudflare Tunnel) and set:
 
-| Biến | Việc |
+| Variable | Purpose |
 |---|---|
-| `LOPDAN_DATA` | Thư mục dữ liệu, mặc định `./data`. Sao lưu thư mục này là đủ |
-| `LOPDAN_HTTPS=1` | Cookie đăng nhập chỉ đi qua HTTPS |
-| `LOPDAN_PROXY=1` | Tin địa chỉ khách do proxy gửi. Chỉ bật khi thật sự có proxy phía trước |
+| `LOPDAN_DATA` | Data folder, `./data` by default. Backing up this folder is enough |
+| `LOPDAN_HTTPS=1` | Send the login cookie over HTTPS only |
+| `LOPDAN_PROXY=1` | Trust the client address sent by the proxy. Only enable it when there really is one |
 
-## Giới hạn
+## Limitations
 
-- Chỉ nghe được PDF xuất từ phần mềm soạn nhạc, thử nhiều nhất với MuseScore. Bản quét và ảnh chụp chỉ xem được.
-- Dấu nhảy đoạn (D.S., D.C., Coda) chưa được chơi theo. Dấu lặp và khung 1, 2 thì có.
-- Bản quá nhiều bè có thể đọc sai vài ô nhịp. Trang quản lý báo tỉ lệ đọc chắc để giáo viên nghe lại.
-- Mỗi file tối đa 20 MB và 40 trang.
+- Playback needs a PDF exported from notation software; MuseScore is the only one tested. Scans and photos are view-only.
+- Repeats and first/second endings are followed. D.S., D.C. and Coda jumps are not.
+- Very dense scores may have a few misread measures. The teacher page shows how reliable the reading is.
+- 20 MB and 40 pages per file.
 
-## Kiểm thử
+## Tests
 
-`cd test && npm install && node e2e.mjs <sheet MuseScore.pdf>` (cần Chrome).
+`cd test && npm install && node e2e.mjs <MuseScore sheet.pdf>` (needs Chrome).
 
-## Bản quyền
+## License
 
-Mã nguồn theo [AGPL-3.0](LICENSE): được dùng, sửa, kinh doanh; cho người khác dùng bản đã sửa qua mạng thì phải công khai mã đã sửa. Tiếng đàn [Salamander Grand Piano](lopdan/static/piano/LICENSE.txt) của Alexander Holm, CC BY 3.0. `keyboard-piano.js` theo giấy phép MIT.
+[AGPL-3.0](LICENSE): use it, change it, run a business on it; if you offer a modified version over a network, you must publish its source. Piano sound: [Salamander Grand Piano](lopdan/static/piano/LICENSE.txt) by Alexander Holm, CC BY 3.0. `keyboard-piano.js` is MIT.
 
-Giáo viên chịu trách nhiệm về quyền sử dụng sheet mình tải lên.
+Teachers are responsible for having the right to use the sheets they upload.
